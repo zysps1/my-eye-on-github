@@ -1,0 +1,51 @@
+name: 每日采集
+
+on:
+  schedule:
+    # UTC 00:30 = 北京时间 08:30
+    - cron: "30 0 * * *"
+  workflow_dispatch:        # 可以在 Actions 页面手动触发
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 运行采集器
+        env:
+          # 提高 GitHub API 配额（采集器会自动识别并加速）
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 可选：配了就走 LLM 翻译，没配用免 key 翻译接口
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python3 collect.py
+
+      - name: 提交数据
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "数据没有变化，跳过提交"
+          else
+            git commit -m "chore: 采集数据 $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: 采集日志
+        if: always()
+        run: |
+          echo "最近一次运行：$(date -u +%FT%TZ)"

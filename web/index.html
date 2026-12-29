@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Eye on GitHub · 每日仓库雷达</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo-mark" aria-hidden="true">👁</span>
+    <div>
+      <h1>My Eye on GitHub</h1>
+      <p class="sub">每日仓库雷达 · 星标总榜 / 增长榜 / AI 与 WiFi 专项</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <label class="search">
+      <span class="icon" aria-hidden="true">⌕</span>
+      <input id="search" type="search" placeholder="搜索仓库名 / 简介 / 话题 / 语言…" autocomplete="off">
+    </label>
+    <div class="fs-switch" id="fs" role="group" aria-label="字号">
+      <button data-fs="s" title="小号字">小</button>
+      <button data-fs="m" title="中号字">中</button>
+      <button data-fs="l" title="大号字">大</button>
+      <button data-fs="xl" title="特大号字">特大</button>
+    </div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-view="today">今日榜单</button>
+  <button class="tab" data-view="archive">分类归档</button>
+  <a class="tab ghost" href="../README.md" target="_blank" rel="noopener">使用说明</a>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>类别 <span class="hint">点击看历史归档</span></h2>
+    <ul id="catlist" class="catlist"></ul>
+  </aside>
+  <main id="content" class="content"></main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../data/latest.js"></script>
+<script src="../data/history.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
