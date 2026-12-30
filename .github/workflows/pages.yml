@@ -1,0 +1,45 @@
+name: 发布页面
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 打包要发布的文件
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp -r web _site/web
+          cp data/latest.js data/history.js _site/data/
+          cp index.html _site/
+          ls -R _site | head -20
+
+      # enablement: 站点还没开过的话，这一步会直接开启 GitHub Pages
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
