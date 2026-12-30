@@ -39,12 +39,14 @@ logo 的来源：优先用仓库 README 里的项目 logo（自动识别，剔�
 
 ## 每天自动采集
 
-已安装 launchd 定时任务（每天 08:30）：
+现在由云端负责：GitHub Actions 每天北京时间 08:30 自动采集并提交数据，页面随之重新发布。
+本机的 launchd 定时任务已经卸载（避免两边同时写数据）；需要在本机跑时用 `./run.sh`，或重装定时任务：
 
 ```bash
-launchctl start com.yuanshuai.myeye        # 立即跑一次
-launchctl unload ~/Library/LaunchAgents/com.yuanshuai.myeye.plist && \
-  rm ~/Library/LaunchAgents/com.yuanshuai.myeye.plist   # 卸载
+./install_daily.sh                       # 重装本机定时任务（默认 08:30）
+launchctl start com.myeye.daily          # 立即跑一次
+launchctl unload ~/Library/LaunchAgents/com.myeye.daily.plist && \
+  rm ~/Library/LaunchAgents/com.myeye.daily.plist   # 卸载
 ```
 
 重新安装或改时间：`HOUR=9 MINUTE=0 ./install_daily.sh`。运行日志在 `data/collect.log`。

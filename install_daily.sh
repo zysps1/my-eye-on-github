@@ -5,7 +5,7 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
-LABEL="com.yuanshuai.myeye"
+LABEL="com.myeye.daily"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 HOUR="${HOUR:-8}"
 MINUTE="${MINUTE:-30}"
