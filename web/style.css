@@ -391,14 +391,19 @@ select { font-size: calc(14.5px * var(--u)); }
 .fs-switch button + button { border-left: 1px solid var(--line); }
 .fs-switch button.active { background: var(--ink); color: var(--panel); font-weight: 600; }
 
-/* ---------------------------------------------------------------- 移动端适配
-   必须放在文件最后：前面的字号块重新声明了 .grid / .sidebar，这里要覆盖回去 */
-@media (max-width: 900px) {
+/* ---------------------------------------------------------------- 响应式
+   必须放在文件最后：前面的字号块重新声明了 .grid / .sidebar，这里要覆盖回去。
+   断点：
+     <= 699px        手机（折叠状态）        单列
+     700 - 1099px    折叠屏展开 / 平板       类别在上、卡片 2 列
+     1100 - 1400px   笔记本                  左栏 + 卡片 2 列
+     > 1400px        宽屏                    左栏 + 卡片 2~3 列（默认样式） */
+@media (max-width: 1099px) {
   body { background-attachment: scroll; }
   .topbar { flex-wrap: wrap; gap: 10px; padding: 12px 14px; position: static; }
   .brand .sub, .stamp { display: none; }
   .topbar-right { width: 100%; margin-left: 0; flex-wrap: wrap; gap: 10px; }
-  .search { flex: 1 1 100%; max-width: none; }
+  .search { flex: 1 1 260px; max-width: none; }
   .search input { padding: 11px 12px 11px 34px; }
   .fs-switch { margin-left: auto; }
   .fs-switch button { padding: 9px 13px; }
@@ -414,7 +419,7 @@ select { font-size: calc(14.5px * var(--u)); }
   .catlist li { flex: 0 0 auto; }
   .catlist button { width: auto; padding: 8px 12px; }
 
-  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+  .stats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 18px; }
   .stat { padding: 10px 12px; }
   .stat .v { font-size: calc(22px * var(--u)); }
 
@@ -422,7 +427,8 @@ select { font-size: calc(14.5px * var(--u)); }
   .section-head { align-items: flex-start; }
   .section-head .note { max-width: 100%; }
 
-  .grid { grid-template-columns: 1fr; gap: 12px; }
+  /* 折叠屏展开 / 平板：能放两列就两列 */
+  .grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
   .card { padding: 14px; gap: 10px; }
   .logo { width: 48px; height: 48px; border-radius: 12px; }
   .name { white-space: normal; word-break: break-word; }
@@ -434,15 +440,17 @@ select { font-size: calc(14.5px * var(--u)); }
   select { padding: 8px 10px; }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 699px) {
   .layout { padding: 12px 10px 56px; }
+  .grid { grid-template-columns: 1fr; gap: 12px; }
   .card { padding: 12px; }
   .card-head { gap: 10px; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
   .catlist .count { display: none; }
+  .search { flex: 1 1 100%; }
 }
 
-/* 平板：两列卡片 */
-@media (min-width: 700px) and (max-width: 900px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 1100px) and (max-width: 1400px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
 }
+
