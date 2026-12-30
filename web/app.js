@@ -320,7 +320,7 @@
         }).join('') + '</select></div>');
 
     html.push('<div class="group"><label>导出</label>' +
-      '<button class="btn" data-export="clone">复制全部 clone 命令</button>' +
+      '<button class="btn" data-export="clone">复制全部克隆命令</button>' +
       '<button class="btn" data-export="md">导出 Markdown</button>' +
       '<button class="btn" data-export="json">下载 JSON</button></div>');
     html.push('</div>');
