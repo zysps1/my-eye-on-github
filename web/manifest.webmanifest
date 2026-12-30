@@ -1,0 +1,35 @@
+{
+  "name": "My Eye on GitHub · 每日仓库雷达",
+  "short_name": "仓库雷达",
+  "description": "每天自动采集 GitHub 上星标最高、增长最快的仓库，按类别归档，随时复制克隆命令或下载压缩包。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#0b0f16",
+  "theme_color": "#2563eb",
+  "categories": ["productivity", "developer tools", "news"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "今日榜单",
+      "short_name": "今日",
+      "url": "./index.html",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "分类归档",
+      "short_name": "归档",
+      "url": "./index.html#archive",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

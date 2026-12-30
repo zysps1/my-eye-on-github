@@ -51,6 +51,23 @@ launchctl unload ~/Library/LaunchAgents/com.myeye.daily.plist && \
 
 重新安装或改时间：`HOUR=9 MINUTE=0 ./install_daily.sh`。运行日志在 `data/collect.log`。
 
+## 装到手机上（PWA）
+
+线上站点已经是 PWA，可以直接"安装"成 App：
+
+1. 手机浏览器打开 https://zysps1.github.io/my-eye-on-github/
+2. 浏览器菜单里选「添加到主屏幕 / 安装应用」
+3. 之后从桌面图标打开就是全屏 App，没有浏览器地址栏
+
+特性：
+- 离线可用：Service Worker 会缓存页面和数据（`sw.js` 在站点根目录，作用域覆盖 `web/` 和 `data/`），
+  断网时用上次缓存的内容打开；联网时永远取最新数据
+- 折叠屏：页面按宽度自适应（手机单列、展开两列），`orientation: any` 允许任意方向
+- 图标：`web/icons/`，由 `scripts/make_icons.py` 生成（需要 Pillow：`py scripts/make_icons.py`）
+- 相关文件：`web/manifest.webmanifest`、`sw.js`、`web/icons/*`
+
+注意：Service Worker 只在 https 或 localhost 下生效；本地双击 `web/index.html`（file://）时会跳过注册，页面照常能用。
+
 ## 部署到云端（GitHub Actions + Pages，免费）
 
 电脑上装好 GitHub CLI 并登录后，在项目目录执行：

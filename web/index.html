@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Eye on GitHub · 每日仓库雷达</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="仓库雷达">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -49,5 +56,14 @@
 <script src="../data/latest.js"></script>
 <script src="../data/history.js"></script>
 <script src="app.js"></script>
+<script>
+  // Service Worker 放在站点根目录，作用域覆盖 web/ 和 data/；只在 http(s) 下注册，
+  // 双击打开（file://）时跳过，不影响使用
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>
