@@ -29,7 +29,7 @@ jobs:
           mkdir -p _site/data
           cp -r web _site/web
           cp data/latest.js data/history.js _site/data/
-          cp index.html sw.js _site/
+          cp index.html sw.js manifest.webmanifest _site/
           ls -R _site | head -20
 
       # enablement: 站点还没开过的话，这一步会直接开启 GitHub Pages

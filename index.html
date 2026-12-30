@@ -2,11 +2,23 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="refresh" content="0; url=./web/index.html">
 <title>My Eye on GitHub</title>
 <link rel="canonical" href="./web/index.html">
+<!-- 根地址也声明成 PWA：在这一页点「添加到主屏幕」同样能装 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" sizes="32x32" href="web/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="web/icons/apple-touch-icon.png">
 </head>
 <body>
 <p>正在跳转到 <a href="./web/index.html">My Eye on GitHub · 每日仓库雷达</a>…</p>
+<script>
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+  }
+</script>
 </body>
 </html>
